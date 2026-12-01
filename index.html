@@ -1094,11 +1094,9 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
 
 /* ===== v15: calendar popup - follows app theme; Economic / Earnings toggle ===== */
 .econ-modal{--ce-hover:color-mix(in srgb,var(--text) 8%,transparent);--ce-line:color-mix(in srgb,var(--text) 13%,transparent);width:440px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-.econ-modal-header{margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--border)}
-.cal-tabs{display:flex;gap:4px}
-.cal-tab{background:transparent;border:1px solid transparent;border-radius:999px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:500;padding:5px 14px;cursor:pointer;transition:color .15s,background-color .15s}
-.cal-tab:hover{color:var(--text);background:var(--ce-hover)}
-.cal-tab.on{color:var(--bg);background:var(--text);border-color:var(--text)}
+.econ-modal-header{margin:0 0 8px;padding:0;border-bottom:1px solid var(--border)}
+.cal-tabs{margin:0;border-bottom:0}
+.cal-tab{padding:8px 14px}
 .cal-pane{min-height:550px;max-height:calc(92vh - 70px);overflow:auto}
 .cal-pane[hidden]{display:none}
 .cal-pane iframe{color-scheme:light}
@@ -1177,7 +1175,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
-      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:[{id:"MASimple@tv-basicstudies",inputs:{length:200}},{id:"MASimple@tv-basicstudies",inputs:{length:50}},{id:"MAExp@tv-basicstudies",inputs:{length:21}},{id:"MAExp@tv-basicstudies",inputs:{length:10}}],studies_overrides:{"moving average.plot.color":"#ff9800","moving average.plot.linewidth":1,"moving average.plot.linestyle":0,"moving average exponential.plot.color":"#ffeb3b","moving average exponential.plot.linewidth":1,"moving average exponential.plot.linestyle":0},autosize:true,enable_publishing:false,container_id:"c"})};'+
+      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:[{id:"MASimple@tv-basicstudies",inputs:{length:200}},{id:"MASimple@tv-basicstudies",inputs:{length:50}},{id:"MAExp@tv-basicstudies",inputs:{length:21}},{id:"MAExp@tv-basicstudies",inputs:{length:10}}],studies_overrides:{"moving average.plot.color":"#ff9800","moving average.plot.linewidth":2,"moving average.plot.linestyle":0,"moving average.color":"#ff9800","Moving Average.plot.color":"#ff9800","Moving Average.plot.linewidth":2,"Moving Average.plot.linestyle":0,"Moving Average.color":"#ff9800","moving average exponential.plot.color":"#ffeb3b","moving average exponential.plot.linewidth":2,"moving average exponential.plot.linestyle":0,"moving average exponential.color":"#ffeb3b","Moving Average Exponential.plot.color":"#ffeb3b","Moving Average Exponential.plot.linewidth":2,"Moving Average Exponential.plot.linestyle":0,"Moving Average Exponential.color":"#ffeb3b"},autosize:true,enable_publishing:false,container_id:"c"})};'+
       'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
   }
   function openFor(s){
@@ -1586,7 +1584,7 @@ render();
 <div id="economic-calendar-modal-overlay" class="econ-modal-overlay" onclick="closeEconomicCalendar(event)">
   <div class="econ-modal" onclick="event.stopPropagation()">
     <div class="econ-modal-header">
-      <div class="cal-tabs" role="tablist"><button type="button" class="cal-tab on" data-cal="eco">Economic</button><button type="button" class="cal-tab" data-cal="ern">Earnings</button></div>
+      <nav class="tabs cal-tabs" role="tablist"><button type="button" class="tab cal-tab active" data-cal="eco">Economic</button><button type="button" class="tab cal-tab" data-cal="ern">Earnings</button></nav>
       <button type="button" class="econ-modal-close" onclick="closeEconomicCalendar(event)">×</button>
     </div>
     <div class="cal-pane" id="cal-eco"></div>
@@ -1918,7 +1916,7 @@ render();
             hotlist: false, interval: 'D', locale: 'en', save_image: false, style: '1',
             symbol: symbol, theme: isDark() ? 'dark' : 'light', timezone: 'America/Toronto',
             toolbar_bg: chartBg(), backgroundColor: chartBg(), gridColor: 'rgba(128,128,128,0.15)',
-            watchlist: [], withdateranges: true, studies: [{id:'MASimple@tv-basicstudies',inputs:{length:200}},{id:'MASimple@tv-basicstudies',inputs:{length:50}},{id:'MAExp@tv-basicstudies',inputs:{length:21}},{id:'MAExp@tv-basicstudies',inputs:{length:10}}],studies_overrides:{'moving average.plot.color':'#ff9800','moving average.plot.linewidth':1,'moving average.plot.linestyle':0,'moving average exponential.plot.color':'#ffeb3b','moving average exponential.plot.linewidth':1,'moving average exponential.plot.linestyle':0},
+            watchlist: [], withdateranges: true, studies: [{id:'MASimple@tv-basicstudies',inputs:{length:200}},{id:'MASimple@tv-basicstudies',inputs:{length:50}},{id:'MAExp@tv-basicstudies',inputs:{length:21}},{id:'MAExp@tv-basicstudies',inputs:{length:10}}],studies_overrides:{'moving average.plot.color':'#ff9800','moving average.plot.linewidth':2,'moving average.plot.linestyle':0,'moving average.color':'#ff9800','Moving Average.plot.color':'#ff9800','Moving Average.plot.linewidth':2,'Moving Average.plot.linestyle':0,'Moving Average.color':'#ff9800','moving average exponential.plot.color':'#ffeb3b','moving average exponential.plot.linewidth':2,'moving average exponential.plot.linestyle':0,'moving average exponential.color':'#ffeb3b','Moving Average Exponential.plot.color':'#ffeb3b','Moving Average Exponential.plot.linewidth':2,'Moving Average Exponential.plot.linestyle':0,'Moving Average Exponential.color':'#ffeb3b'},
             compareSymbols: [{ symbol: 'AMEX:SPY', position: 'NewPane' }],
             autosize: true, enable_publishing: false, container_id: 'vw-chart'
         });
@@ -1992,7 +1990,7 @@ render();
             ernBox.innerHTML=h+'<div class="ce-note">Sample data. <a href="https://www.tradingview.com/earnings-calendar/" target="_blank" rel="noopener nofollow">Full earnings calendar on TradingView</a></div>';
         }
         function show(which){
-            document.querySelectorAll('.cal-tab').forEach(function(b){b.classList.toggle('on',b.dataset.cal===which)});
+            document.querySelectorAll('.cal-tab').forEach(function(b){b.classList.toggle('active',b.dataset.cal===which)});
             ecoBox.hidden=which!=='eco'; ernBox.hidden=which!=='ern';
             if(which==='eco') buildEco(); else buildErn();
         }
