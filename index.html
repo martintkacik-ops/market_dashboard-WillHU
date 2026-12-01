@@ -1168,7 +1168,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
-      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:false,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"})};'+
+      'function vwMA(w){try{w.onChartReady(function(){try{var c=w.activeChart();[[\"Moving Average\",{length:200},\"#ef5350\",2],[\"Moving Average\",{length:50},\"#ff9800\",0],[\"Moving Average Exponential\",{length:21},\"#ffeb3b\",0],[\"Moving Average Exponential\",{length:10},\"#4fc3f7\",2]].forEach(function(m){c.createStudy(m[0],false,false,m[1],{\"plot.color\":m[2],\"plot.linestyle\":m[3],\"plot.linewidth\":1})});c.getAllStudies().forEach(function(x){if(/ribbon/i.test(x.name))c.removeEntity(x.id)})}catch(e){}})}catch(e){}}window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"});vwMA(window.vwW)};'+
       'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
   }
   function openFor(s){
@@ -1913,6 +1913,7 @@ render();
             compareSymbols: [{ symbol: 'AMEX:SPY', position: 'NewPane' }],
             autosize: true, enable_publishing: false, container_id: 'vw-chart'
         });
+        (function(){function vwMA(w){try{w.onChartReady(function(){try{var c=w.activeChart();[["Moving Average",{length:200},"#ef5350",2],["Moving Average",{length:50},"#ff9800",0],["Moving Average Exponential",{length:21},"#ffeb3b",0],["Moving Average Exponential",{length:10},"#4fc3f7",2]].forEach(function(m){c.createStudy(m[0],false,false,m[1],{"plot.color":m[2],"plot.linestyle":m[3],"plot.linewidth":1})});c.getAllStudies().forEach(function(x){if(/ribbon/i.test(x.name))c.removeEntity(x.id)})}catch(e){}})}catch(e){}}vwMA(chartWidget)})();
     }
 
     window.updateChart = function(symbol, element) {
