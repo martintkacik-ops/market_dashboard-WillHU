@@ -1092,23 +1092,32 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
 @media(hover:none){#pg-viewer .wdel{opacity:1}}
 @media(max-width:700px){#pg-viewer .tablehead{flex-wrap:wrap;row-gap:8px}#pg-viewer .tablehead .wadd{order:5;flex:0 0 100%;justify-content:flex-end;margin:0}#pg-viewer .tablehead .wtools{margin-left:auto}}
 
-/* ===== v15: calendar popup - Economic / Earnings toggle, themed to match the app ===== */
-.econ-modal{--panel:#101010;--border:#383838;--text:#fff;--muted:#a6a6a6;--hover:#191919;--line:#242424;--blue:#00b7ff;color:#fff;background:#101010;border:1px solid #383838;width:440px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* ===== v15: calendar popup - follows app theme; Economic / Earnings toggle ===== */
+.econ-modal{--ce-hover:color-mix(in srgb,var(--text) 8%,transparent);--ce-line:color-mix(in srgb,var(--text) 13%,transparent);width:440px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 .econ-modal-header{margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--border)}
 .cal-tabs{display:flex;gap:4px}
-.cal-tab{background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:500;padding:5px 12px;cursor:pointer;transition:color .15s,background-color .15s}
-.cal-tab:hover{color:var(--text);background:var(--hover)}
-.cal-tab.on{color:var(--text);background:var(--hover);border-color:var(--border)}
+.cal-tab{background:transparent;border:1px solid transparent;border-radius:999px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:500;padding:5px 14px;cursor:pointer;transition:color .15s,background-color .15s}
+.cal-tab:hover{color:var(--text);background:var(--ce-hover)}
+.cal-tab.on{color:var(--bg);background:var(--text);border-color:var(--text)}
 .cal-pane{min-height:550px;max-height:calc(92vh - 70px);overflow:auto}
 .cal-pane[hidden]{display:none}
+.cal-pane iframe{color-scheme:light}
 .cal-pane .tradingview-widget-container{background:transparent}
-.cal-ern{padding:2px 4px}
-.cal-ern .ern div{display:flex;gap:8px;font-size:12.5px;padding:7px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.cal-ern .ern b{width:70px;color:var(--muted);font-weight:500}
-.cal-ern .ern span{color:var(--blue);font-weight:600}
-.cal-ern .cal-note{margin-top:12px;font-size:11px;color:var(--muted)}
-.cal-ern .cal-note a{color:var(--accent);text-decoration:none}
-.cal-ern .cal-note a:hover{text-decoration:underline}
+.ce-head,.ce-row{display:grid;grid-template-columns:22px 52px minmax(0,1fr) 64px 64px;column-gap:8px;align-items:center}
+.ce-day{position:sticky;top:0;z-index:1;background:var(--card);border-radius:6px;margin-top:8px;padding:6px 8px;font-size:12px}
+.ce-day:first-child{margin-top:0}
+.ce-day b{grid-column:1/4;font-weight:600;color:var(--text)}
+.ce-day span{text-align:right;font-size:10.5px;color:var(--muted)}
+.ce-row{padding:9px 8px;border-bottom:1px solid var(--ce-line);font-size:12.5px}
+.ce-ic{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
+.ce-ic.am{background:color-mix(in srgb,#f59e0b 22%,transparent);color:#f59e0b}
+.ce-ic.pm{background:color-mix(in srgb,#5b8def 22%,transparent);color:#5b8def}
+.ce-ses{color:var(--muted);font-size:11.5px}
+.ce-pill{justify-self:start;background:var(--card);color:var(--text);font-weight:600;font-size:12px;padding:5px 12px;border-radius:7px;letter-spacing:.2px}
+.ce-v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.ce-note{margin:10px 8px 4px;font-size:11px;color:var(--muted)}
+.ce-note a{color:var(--accent);text-decoration:none}
+.ce-note a:hover{text-decoration:underline}
 </style></head><body><div class="app"><aside class="side" id="side"><div class="pin">
   <div class="pin-top">
     <button class="item" id="collapse" title="Collapse menu">
@@ -1168,7 +1177,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
-      'function vwMA(w){try{w.onChartReady(function(){try{var c=w.activeChart();[[\"Moving Average\",{length:200},\"#ef5350\",2],[\"Moving Average\",{length:50},\"#ff9800\",0],[\"Moving Average Exponential\",{length:21},\"#ffeb3b\",0],[\"Moving Average Exponential\",{length:10},\"#4fc3f7\",2]].forEach(function(m){c.createStudy(m[0],false,false,m[1],{\"plot.color\":m[2],\"plot.linestyle\":m[3],\"plot.linewidth\":1})});c.getAllStudies().forEach(function(x){if(/ribbon/i.test(x.name))c.removeEntity(x.id)})}catch(e){}})}catch(e){}}window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"});vwMA(window.vwW)};'+
+      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:[{id:"MASimple@tv-basicstudies",inputs:{length:200}},{id:"MASimple@tv-basicstudies",inputs:{length:50}},{id:"MAExp@tv-basicstudies",inputs:{length:21}},{id:"MAExp@tv-basicstudies",inputs:{length:10}}],studies_overrides:{"moving average.plot.color":"#ff9800","moving average.plot.linewidth":1,"moving average.plot.linestyle":0,"moving average exponential.plot.color":"#ffeb3b","moving average exponential.plot.linewidth":1,"moving average exponential.plot.linestyle":0},autosize:true,enable_publishing:false,container_id:"c"})};'+
       'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
   }
   function openFor(s){
@@ -1909,11 +1918,10 @@ render();
             hotlist: false, interval: 'D', locale: 'en', save_image: false, style: '1',
             symbol: symbol, theme: isDark() ? 'dark' : 'light', timezone: 'America/Toronto',
             toolbar_bg: chartBg(), backgroundColor: chartBg(), gridColor: 'rgba(128,128,128,0.15)',
-            watchlist: [], withdateranges: true, studies: ['STD;MA%Ribbon'],
+            watchlist: [], withdateranges: true, studies: [{id:'MASimple@tv-basicstudies',inputs:{length:200}},{id:'MASimple@tv-basicstudies',inputs:{length:50}},{id:'MAExp@tv-basicstudies',inputs:{length:21}},{id:'MAExp@tv-basicstudies',inputs:{length:10}}],studies_overrides:{'moving average.plot.color':'#ff9800','moving average.plot.linewidth':1,'moving average.plot.linestyle':0,'moving average exponential.plot.color':'#ffeb3b','moving average exponential.plot.linewidth':1,'moving average exponential.plot.linestyle':0},
             compareSymbols: [{ symbol: 'AMEX:SPY', position: 'NewPane' }],
             autosize: true, enable_publishing: false, container_id: 'vw-chart'
         });
-        (function(){function vwMA(w){try{w.onChartReady(function(){try{var c=w.activeChart();[["Moving Average",{length:200},"#ef5350",2],["Moving Average",{length:50},"#ff9800",0],["Moving Average Exponential",{length:21},"#ffeb3b",0],["Moving Average Exponential",{length:10},"#4fc3f7",2]].forEach(function(m){c.createStudy(m[0],false,false,m[1],{"plot.color":m[2],"plot.linestyle":m[3],"plot.linewidth":1})});c.getAllStudies().forEach(function(x){if(/ribbon/i.test(x.name))c.removeEntity(x.id)})}catch(e){}})}catch(e){}}vwMA(chartWidget)})();
     }
 
     window.updateChart = function(symbol, element) {
@@ -1962,7 +1970,7 @@ render();
     /* ---------- calendar popup: Economic / Earnings toggle ---------- */
     (function(){
         var ecoBox=document.getElementById('cal-eco'), ernBox=document.getElementById('cal-ern');
-        function theme(){return 'dark'}
+        function theme(){return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark'}
         var built='';
         function buildEco(){
             var t=theme(); if(built===t) return; built=t;
@@ -1973,8 +1981,15 @@ render();
             ecoBox.firstChild.appendChild(sc);
         }
         function buildErn(){
-            var src=document.getElementById('ern');
-            ernBox.innerHTML='<div class="cal-ern"><div class="ern">'+(src?src.innerHTML:'')+'</div><div class="cal-note">Sample data. <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener nofollow">Full calendar on TradingView</a></div></div>';
+            var src=document.querySelectorAll('#ern > div'),yr=new Date().getFullYear(),M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],h='';
+            src.forEach(function(d){
+                var lab=d.querySelector('b').textContent.split('/'),dm=lab[0].split(' '),pm=lab[1]==='a',dt=new Date(yr,M[dm[0]],+dm[1]);
+                h+='<div class="ce-head ce-day"><b>'+W[dt.getDay()]+', '+dm[0]+' '+dm[1]+'</b><span>Estimate EPS</span><span>Actual EPS</span></div>';
+                d.querySelectorAll('span').forEach(function(t){
+                    h+='<div class="ce-row"><i class="ce-ic '+(pm?'pm':'am')+'">'+(pm?'&#9790;':'&#9728;')+'</i><span class="ce-ses">'+(pm?'After close':'Before open')+'</span><span class="ce-pill">'+t.textContent+'</span><span class="ce-v">&mdash;</span><span class="ce-v">&mdash;</span></div>';
+                });
+            });
+            ernBox.innerHTML=h+'<div class="ce-note">Sample data. <a href="https://www.tradingview.com/earnings-calendar/" target="_blank" rel="noopener nofollow">Full earnings calendar on TradingView</a></div>';
         }
         function show(which){
             document.querySelectorAll('.cal-tab').forEach(function(b){b.classList.toggle('on',b.dataset.cal===which)});
