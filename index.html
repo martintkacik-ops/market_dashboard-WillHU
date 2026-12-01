@@ -1076,6 +1076,10 @@ table.vw-holdtbl td:nth-child(3){color:var(--name);font-size:11px;max-width:150p
 /* ===== v12: Market Pulse page - fixed title/subtitle (18px / 10.5px) and Watchlist-style table header (title, Add ticker, + Add, edit, Columns, Actions) ===== */
 main#pg-viewer h1{font-size:18px}
 main#pg-viewer .topline .sub{font-size:10.5px}
+/* ===== v15: Breadth / RS Ranking / Watchlists titles 18px + subtitles 10.5px (same as Market Pulse); all titles+subtitles shifted 3px right ===== */
+main#pg-breadth h1,main#pg-rs h1,main#pg-watch h1{font-size:18px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
+main#pg-breadth .topline .sub,main#pg-rs .topline .sub,main#pg-watch .topline .sub{font-size:10.5px;line-height:14px;margin:0}
+main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,main#pg-watch .topline>div:first-child,main#pg-viewer .topline>div:first-child{position:relative;left:3px}
 .vw-tablepane{display:flex;flex-direction:column;overflow:hidden}
 #pg-viewer .tablehead{flex:0 0 auto;position:relative;flex-wrap:nowrap}
 #vw-table{flex:1 1 auto;min-height:0;overflow:auto}
@@ -1143,13 +1147,7 @@ main#pg-viewer .topline .sub{font-size:10.5px}
   function toast(msg){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#222;color:#e6e6e6;border:1px solid #444;border-radius:8px;padding:9px 14px;font:13px system-ui,sans-serif';document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
   function page(s,d){
     var bg=d?'#161616':'#ffffff';
-    return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}/* ===== v14: identical title/subtitle type on Market Pulse, Breadth, RS Ranking, Watchlists; titles nudged 3px right to line up with table border ===== */
-main#pg-market h1{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
-main#pg-market .topline .sub{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:11.5px;font-weight:400;line-height:14px;margin:0}
-main#pg-market .topline>div:first-child,main#pg-watch .topline>div:first-child,main#pg-rs .topline>div:first-child,main#pg-breadth .topline>div:first-child,main#pg-viewer .topline>div:first-child,main#pg-home .topline>div:first-child{position:relative;left:3px}
-main#pg-watch h1,main#pg-rs h1,main#pg-breadth h1{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
-main#pg-watch .topline .sub,main#pg-rs .topline .sub,main#pg-breadth .topline .sub{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:400;line-height:14px;margin:0}
-</style></head><body><div id="c"></div>'+
+    return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
       'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:false,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"})};'+
