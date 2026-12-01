@@ -1116,6 +1116,8 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
 .ce-note{margin:10px 8px 4px;font-size:11px;color:var(--muted)}
 .ce-note a{color:var(--accent);text-decoration:none}
 .ce-note a:hover{text-decoration:underline}
+
+#bmas-box iframe{color-scheme:light}#bmas-box .tradingview-widget-container{background:transparent}
 </style></head><body><div class="app"><aside class="side" id="side"><div class="pin">
   <div class="pin-top">
     <button class="item" id="collapse" title="Collapse menu">
@@ -1175,7 +1177,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
-      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:[{id:"MASimple@tv-basicstudies",inputs:{length:200}},{id:"MASimple@tv-basicstudies",inputs:{length:50}},{id:"MAExp@tv-basicstudies",inputs:{length:21}},{id:"MAExp@tv-basicstudies",inputs:{length:10}}],studies_overrides:{"moving average.plot.color":"#ff9800","moving average.plot.linewidth":2,"moving average.plot.linestyle":0,"moving average.color":"#ff9800","Moving Average.plot.color":"#ff9800","Moving Average.plot.linewidth":2,"Moving Average.plot.linestyle":0,"Moving Average.color":"#ff9800","moving average exponential.plot.color":"#ffeb3b","moving average exponential.plot.linewidth":2,"moving average exponential.plot.linestyle":0,"moving average exponential.color":"#ffeb3b","Moving Average Exponential.plot.color":"#ffeb3b","Moving Average Exponential.plot.linewidth":2,"Moving Average Exponential.plot.linestyle":0,"Moving Average Exponential.color":"#ffeb3b"},autosize:true,enable_publishing:false,container_id:"c"})};'+
+      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"})};'+
       'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
   }
   function openFor(s){
@@ -1912,11 +1914,11 @@ render();
         chartDirty = false;
         chartWidget = new TradingView.widget({
             allow_symbol_change: true, calendar: false, details: true,
-            hide_side_toolbar: false, hide_top_toolbar: false, hide_legend: false, hide_volume: false,
+            hide_side_toolbar: true, hide_top_toolbar: false, hide_legend: false, hide_volume: false,
             hotlist: false, interval: 'D', locale: 'en', save_image: false, style: '1',
             symbol: symbol, theme: isDark() ? 'dark' : 'light', timezone: 'America/Toronto',
             toolbar_bg: chartBg(), backgroundColor: chartBg(), gridColor: 'rgba(128,128,128,0.15)',
-            watchlist: [], withdateranges: true, studies: [{id:'MASimple@tv-basicstudies',inputs:{length:200}},{id:'MASimple@tv-basicstudies',inputs:{length:50}},{id:'MAExp@tv-basicstudies',inputs:{length:21}},{id:'MAExp@tv-basicstudies',inputs:{length:10}}],studies_overrides:{'moving average.plot.color':'#ff9800','moving average.plot.linewidth':2,'moving average.plot.linestyle':0,'moving average.color':'#ff9800','Moving Average.plot.color':'#ff9800','Moving Average.plot.linewidth':2,'Moving Average.plot.linestyle':0,'Moving Average.color':'#ff9800','moving average exponential.plot.color':'#ffeb3b','moving average exponential.plot.linewidth':2,'moving average exponential.plot.linestyle':0,'moving average exponential.color':'#ffeb3b','Moving Average Exponential.plot.color':'#ffeb3b','Moving Average Exponential.plot.linewidth':2,'Moving Average Exponential.plot.linestyle':0,'Moving Average Exponential.color':'#ffeb3b'},
+            watchlist: [], withdateranges: true, studies: ['STD;MA%Ribbon'],
             compareSymbols: [{ symbol: 'AMEX:SPY', position: 'NewPane' }],
             autosize: true, enable_publishing: false, container_id: 'vw-chart'
         });
