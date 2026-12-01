@@ -1144,9 +1144,11 @@ main#pg-viewer .topline .sub{font-size:10.5px}
   function page(s,d){
     var bg=d?'#161616':'#ffffff';
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}/* ===== v14: identical title/subtitle type on Market Pulse, Breadth, RS Ranking, Watchlists; titles nudged 3px right to line up with table border ===== */
-main#pg-market h1,main#pg-watch h1,main#pg-rs h1,main#pg-breadth h1{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
-main#pg-market .topline .sub,main#pg-watch .topline .sub,main#pg-rs .topline .sub,main#pg-breadth .topline .sub{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:11.5px;font-weight:400;line-height:14px;margin:0}
+main#pg-market h1{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
+main#pg-market .topline .sub{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:11.5px;font-weight:400;line-height:14px;margin:0}
 main#pg-market .topline>div:first-child,main#pg-watch .topline>div:first-child,main#pg-rs .topline>div:first-child,main#pg-breadth .topline>div:first-child,main#pg-viewer .topline>div:first-child,main#pg-home .topline>div:first-child{position:relative;left:3px}
+main#pg-watch h1,main#pg-rs h1,main#pg-breadth h1{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 1px}
+main#pg-watch .topline .sub,main#pg-rs .topline .sub,main#pg-breadth .topline .sub{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5px;font-weight:400;line-height:14px;margin:0}
 </style></head><body><div id="c"></div>'+
       '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
       '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
@@ -1154,8 +1156,24 @@ main#pg-market .topline>div:first-child,main#pg-watch .topline>div:first-child,m
       'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
   }
   function openFor(s){
-    var w=Math.min(960,Math.round((screen.availWidth||1280)*0.5)),h=Math.round((screen.availHeight||800)*0.8);
+    /* default size: left edge = Name column left border, right edge = table right border, height = 2/3 of screen */
+    var w=Math.min(960,Math.round((screen.availWidth||1280)*0.5)),h=Math.round((screen.availHeight||800)*2/3);
     var l=Math.max(window.screenX||0,screen.availLeft||0),t=(window.screenY||0)+60;
+    try{
+      var mn=document.querySelector('main:not([hidden])'),tw=null,nh=null;
+      if(mn){
+        var tws=mn.querySelectorAll('section.tablewrap');
+        for(var i=0;i<tws.length;i++){if(tws[i].offsetWidth>0&&!tws[i].hidden){tw=tws[i];break}}
+        var ths=mn.querySelectorAll('th[data-key="name"]');
+        for(var j=0;j<ths.length;j++){if(ths[j].offsetWidth>0){nh=ths[j];break}}
+      }
+      if(tw){
+        var tr=tw.getBoundingClientRect(),nr=nh?nh.getBoundingClientRect():tr;
+        var padX=Math.max(0,((window.outerWidth||0)-(window.innerWidth||0))/2);
+        var ww=Math.round(tr.right-nr.left);
+        if(ww>=320){w=ww;l=Math.round((window.screenX||0)+padX+nr.left)}
+      }
+    }catch(e){}
     var w2=window.open('','vwChartPop','popup=yes,width='+w+',height='+h+',left='+l+',top='+t+',resizable=yes');
     if(!w2){toast('Pop-up blocked - allow pop-ups for this page, then click the triangle again.');return}
     win=w2;sym=s;
