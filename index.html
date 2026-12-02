@@ -2049,7 +2049,7 @@ render();
         loadHoldings().then(function(all) {
             var items = normHoldings((row && row.holdings) || all[t] || (all.holdings && all.holdings[t]));
             if (!items.length) {
-                body.innerHTML = '<div class="vw-holdmsg">No top-10 holdings for ' + escapeHtml(t) + '.<br>Single stocks, commodity, crypto and some bond funds do not publish a holdings list, or data/holdings.json has not been built yet (run build_data.py).</div>';
+                body.innerHTML = '<div class="vw-holdmsg">No holdings data for ' + escapeHtml(t) + ' yet.</div>';
                 return;
             }
             var h = '<table class="vw-holdtbl"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Weight</th></tr></thead><tbody>';
