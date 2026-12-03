@@ -1172,6 +1172,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
   function stop(){if(timer){clearInterval(timer);timer=null}}
   function watch(){stop();timer=setInterval(function(){if(!alive()){win=null;sym=null;stop();sync()}},700)}
   function toast(msg){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#222;color:#e6e6e6;border:1px solid #444;border-radius:8px;padding:9px 14px;font:13px system-ui,sans-serif';document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+<<<<<<< HEAD
   function tick(){var o=[],seen={};try{document.querySelectorAll('main:not([hidden]) .wexp').forEach(function(b){var t=b.getAttribute('data-t');if(t&&!seen[t]){seen[t]=1;o.push(t)}})}catch(e){}return o}
   function page(s,d,l){
     var bg=d?'#161616':'#ffffff';
@@ -1199,6 +1200,15 @@ window.vwGo=function(s,d,l){cur=s;dk=d;if(l&&l.length)LST=l;paint();document.tit
 window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"})};
 vwGo(${JSON.stringify(s)},${d?'true':'false'},${JSON.stringify(l||[])});
 <\/script></body></html>`;
+=======
+  function page(s,d){
+    var bg=d?'#161616':'#ffffff';
+    return '<!doctype html><html><head><meta charset="utf-8"><title>'+s+'</title><style>html,body{margin:0;height:100%;overflow:hidden}body{background:'+bg+'}#c{width:100%;height:100%}</style></head><body><div id="c"></div>'+
+      '<script src="https://s3.tradingview.com/tv.js"><\/script>'+
+      '<script>window.vwGo=function(s,d){document.title=s;var bg=d?"#161616":"#ffffff";document.body.style.background=bg;try{if(window.vwW)window.vwW.remove()}catch(e){}document.getElementById("c").innerHTML="";'+
+      'window.vwW=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:"D",locale:"en",save_image:false,style:"1",symbol:s,theme:d?"dark":"light",timezone:"America/Toronto",toolbar_bg:bg,backgroundColor:bg,gridColor:"rgba(128,128,128,0.15)",watchlist:[],withdateranges:true,studies:["STD;MA%Ribbon"],autosize:true,enable_publishing:false,container_id:"c"})};'+
+      'vwGo('+JSON.stringify(s)+','+(d?'true':'false')+');<\/script></body></html>';
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
   }
   function openFor(s){
     /* default size: left edge = Name column left border, right edge = table right border, height = 2/3 of screen */
@@ -1222,13 +1232,20 @@ vwGo(${JSON.stringify(s)},${d?'true':'false'},${JSON.stringify(l||[])});
     var w2=window.open('','vwChartPop','popup=yes,width='+w+',height='+h+',left='+l+',top='+t+',resizable=yes');
     if(!w2){toast('Pop-up blocked - allow pop-ups for this page, then click the triangle again.');return}
     win=w2;sym=s;
+<<<<<<< HEAD
     try{if(win.vwGo)win.vwGo(s,dark(),tick());else{win.document.open();win.document.write(page(s,dark(),tick()));win.document.close()}}catch(e){}
+=======
+    try{if(win.vwGo)win.vwGo(s,dark());else{win.document.open();win.document.write(page(s,dark()));win.document.close()}}catch(e){}
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
     try{win.focus()}catch(e){}
     watch();sync();
   }
   window.chartPop={
     is:function(s){return alive()&&sym===s},
+<<<<<<< HEAD
     set:function(s){if(alive()){sym=s;sync()}},
+=======
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
     toggle:function(s){
       if(alive()&&sym===s){try{win.close()}catch(e){}win=null;sym=null;stop();sync();return}
       openFor(s);
@@ -1395,7 +1412,11 @@ document.getElementById('mkt').onclick=()=>{if(gateExpand('mkt'))document.getEle
 
 /* ---- % > MAs: TradingView Market Overview (INDEX:MM* breadth symbols) ---- */
 let masTheme='';
+<<<<<<< HEAD
 function buildMAs(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';if(masTheme===t)return;masTheme=t;const box=document.getElementById('bmas-box');box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';const L=[['INDEX:MMFD','% > 5-Day MA'],['INDEX:MMTW','% > 20-Day MA'],['INDEX:MMFI','% > 50-Day MA'],['INDEX:MMOH','% > 100-Day MA'],['INDEX:MMOF','% > 150-Day MA'],['INDEX:MMTH','% > 200-Day MA']];const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';sc.async=true;sc.text=JSON.stringify({colorTheme:t,dateRange:'3M',locale:'en',largeChartUrl:'',isTransparent:true,showFloatingTooltip:false,plotLineColorGrowing:'rgba(41, 98, 255, 1)',plotLineColorFalling:'rgba(41, 98, 255, 1)',gridLineColor:'rgba(240, 243, 250, 0)',scaleFontColor:t==='dark'?'#DBDBDB':'#4a5568',belowLineFillColorGrowing:'rgba(41, 98, 255, 0.12)',belowLineFillColorFalling:'rgba(41, 98, 255, 0.12)',belowLineFillColorGrowingBottom:'rgba(41, 98, 255, 0)',belowLineFillColorFallingBottom:'rgba(41, 98, 255, 0)',symbolActiveColor:'rgba(41, 98, 255, 0.12)',tabs:[{title:'Indices',symbols:L.map(x=>({s:x[0],d:x[1],'currency-logoid':'country/US'})),originalTitle:'Indices'}],support_host:'https://www.tradingview.com',width:'100%',height:550,showSymbolLogo:false,showChart:true});box.firstChild.appendChild(sc)}
+=======
+function buildMAs(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';if(masTheme===t)return;masTheme=t;const box=document.getElementById('bmas-box');box.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';const L=[['INDEX:MMFD','% > 5-Day MA'],['INDEX:MMTW','% > 20-Day MA'],['INDEX:MMFI','% > 50-Day MA'],['INDEX:MMOH','% > 100-Day MA'],['INDEX:MMOF','% > 150-Day MA'],['INDEX:MMTH','% > 200-Day MA']];const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';sc.async=true;sc.text=JSON.stringify({colorTheme:t,dateRange:'12M',locale:'en',largeChartUrl:'',isTransparent:true,showFloatingTooltip:false,plotLineColorGrowing:'rgba(41, 98, 255, 1)',plotLineColorFalling:'rgba(41, 98, 255, 1)',gridLineColor:'rgba(240, 243, 250, 0)',scaleFontColor:t==='dark'?'#DBDBDB':'#4a5568',belowLineFillColorGrowing:'rgba(41, 98, 255, 0.12)',belowLineFillColorFalling:'rgba(41, 98, 255, 0.12)',belowLineFillColorGrowingBottom:'rgba(41, 98, 255, 0)',belowLineFillColorFallingBottom:'rgba(41, 98, 255, 0)',symbolActiveColor:'rgba(41, 98, 255, 0.12)',tabs:[{title:'Indices',symbols:L.map(x=>({s:x[0],d:x[1],'currency-logoid':'country/US'})),originalTitle:'Indices'}],support_host:'https://www.tradingview.com',width:'100%',height:550,showSymbolLogo:false,showChart:true});box.firstChild.appendChild(sc)}
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
 let cb='momentum';
 function showBreadth(b){cb=b;showPage('breadth');['momentum','internals','mas'].forEach(k=>document.getElementById('bs-'+k).hidden=k!==b);if(b==='mas')buildMAs();document.querySelectorAll('.btab,.sb').forEach(x=>{x.classList.toggle('on',x.dataset.b===b);x.classList.toggle('active',x.dataset.b===b)});document.getElementById('grpB').classList.add('open')}
 document.getElementById('brd').onclick=()=>{const ex=gateExpand('brd'),g=document.getElementById('grpB'),was=g.classList.contains('open');showBreadth(cb);if(ex)g.classList.toggle('open',!was);else g.classList.toggle('open',was)};
@@ -1998,7 +2019,11 @@ render();
             ecoBox.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
             var sc=document.createElement('script');
             sc.src='https://s3.tradingview.com/external-embedding/embed-widget-events.js'; sc.async=true;
+<<<<<<< HEAD
             sc.text=JSON.stringify({colorTheme:t,isTransparent:true,locale:'en',countryFilter:'us',importanceFilter:'1',width:'100%',height:550});
+=======
+            sc.text=JSON.stringify({colorTheme:t,isTransparent:true,locale:'en',countryFilter:'us',importanceFilter:'-1,0,1',width:'100%',height:550});
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
             ecoBox.firstChild.appendChild(sc);
         }
         function buildErn(){
@@ -2049,7 +2074,11 @@ render();
         loadHoldings().then(function(all) {
             var items = normHoldings((row && row.holdings) || all[t] || (all.holdings && all.holdings[t]));
             if (!items.length) {
+<<<<<<< HEAD
+                body.innerHTML = '<div class="vw-holdmsg">No top-10 holdings for ' + escapeHtml(t) + '.<br>Single stocks, commodity, crypto and some bond funds do not publish a holdings list, or data/holdings.json has not been built yet (run build_data.py).</div>';
+=======
                 body.innerHTML = '<div class="vw-holdmsg">No holdings data for ' + escapeHtml(t) + ' yet.</div>';
+>>>>>>> parent of 6809df3 (Restore state before HOLDINGS (8afe777))
                 return;
             }
             var h = '<table class="vw-holdtbl"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Weight</th></tr></thead><tbody>';
